@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const VERSION = '0.5.1';
+const VERSION = '0.6.0';
 const OUT = 'powerseller.user.js';
 const REPO = 'https://github.com/RainbowLabsInc/Kleinanzeigen_Power_Seller_Skript';
 
@@ -52,6 +52,12 @@ const MODULES = [
         file: 'src/interessenten.js',
         label: 'Interessenten',
         description: 'Warteliste pro Anzeige mit Status und Notiz, Hinweis bei Namen, die schon einmal nicht erschienen sind; Notiz und Warteliste neben Anzeigen-Links in den Nachrichten.',
+    },
+    {
+        id: 'selbstpruefung',
+        file: 'src/selbstpruefung.js',
+        label: 'Selbstprüfung',
+        description: 'Kleiner Hinweis unten links, wenn Kleinanzeigen eine Seite geändert hat und darum eine Funktion nicht mehr richtig arbeitet.',
     },
 ];
 

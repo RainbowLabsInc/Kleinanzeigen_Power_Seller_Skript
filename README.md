@@ -6,7 +6,7 @@
 
 **Userscript für alle, die auf Kleinanzeigen.de viel verkaufen, privat oder mit PRO-Konto: Bausteine für Nachrichten und Anzeigentexte, eine Warnung vor typischen Betrugsmaschen, unter „Meine Anzeigen“ ein Verlauf der Besucher mit eigenen Notizen, eine Warteliste für Interessenten und ein Verkaufsbuch.**
 
-[![Version](https://img.shields.io/badge/version-0.5.1-blue?style=flat-square)](https://github.com/RainbowLabsInc/Kleinanzeigen_Power_Seller_Skript/raw/main/powerseller.user.js)
+[![Version](https://img.shields.io/badge/version-0.6.0-blue?style=flat-square)](https://github.com/RainbowLabsInc/Kleinanzeigen_Power_Seller_Skript/raw/main/powerseller.user.js)
 [![Plattform](https://img.shields.io/badge/plattform-Kleinanzeigen.de-green?style=flat-square)](https://www.kleinanzeigen.de)
 [![Userscript](https://img.shields.io/badge/Tampermonkey-Violentmonkey-black?style=flat-square&logo=tampermonkey)](#%EF%B8%8F-installation)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
@@ -19,7 +19,7 @@
 
 ---
 
-> **Vorabversion.** Bausteine, Betrugswarnung, „Meine Anzeigen“, Verkaufsbuch und Darstellung sind an den echten Seiten getestet (privates Konto). Die Warteliste in den Nachrichten bisher nur an einer gespeicherten Seite. Rückmeldungen bitte als [Issue](https://github.com/RainbowLabsInc/Kleinanzeigen_Power_Seller_Skript/issues).
+> **Vorabversion.** Bausteine, Betrugswarnung, „Meine Anzeigen“, Verkaufsbuch und Darstellung sind an den echten Seiten getestet (privates Konto). Die Warteliste in den Nachrichten bisher nur an einer gespeicherten Seite, die Selbstprüfung nur an nachgebauten Seiten. Rückmeldungen bitte als [Issue](https://github.com/RainbowLabsInc/Kleinanzeigen_Power_Seller_Skript/issues).
 
 Wer viel verkauft, schreibt jeden Tag dieselben Antworten: „Ja, ist noch da“, „Preis ist fest“, „Versand geht als DHL-Paket“. Dazu kommen Nachrichten, die nur so tun, als wollte jemand kaufen, und die Frage, welche Anzeige überhaupt noch jemand ansieht. **Der PowerSeller nimmt dir das Tippen ab, warnt dich vor den bekannten Maschen und merkt sich, wie sich deine Anzeigen entwickeln**, lokal in deinem Browser.
 
@@ -30,6 +30,7 @@ Wer viel verkauft, schreibt jeden Tag dieselben Antworten: „Ja, ist noch da“
 | 📈 **Meine Anzeigen** | Verlauf von Besuchern und Merkern („+28 Besucher seit 17.10.“), Hinweis auf Ladenhüter, eigene Notiz pro Anzeige, Summen über der Liste, CSV-Export |
 | 👥 **Interessenten** | Warteliste pro Anzeige mit Status und Notiz, „Als Nächstes“, Hinweis bei Namen, die schon einmal nicht erschienen sind. In den Nachrichten: Notiz der Anzeige, Warteliste und das Gegenüber mit einem Klick auf die Liste setzen |
 | 📒 **Verkaufsbuch** | „Verkauft …“ an jeder Anzeige: Endpreis, Zahlungsart, Einkaufspreis. Summen pro Monat und Jahr, Gewinn, Stand zur Meldegrenze, CSV-Export |
+| 🔎 **Selbstprüfung** | Kleiner Hinweis, wenn Kleinanzeigen eine Seite geändert hat und darum eine Funktion nicht mehr richtig arbeitet |
 
 **Gedacht als Hilfe, nicht als Bot:** Das Script schickt nichts von selbst ab, stellt nichts ein und schiebt nichts hoch. Jede Aktion löst du mit einem Klick aus.
 
@@ -86,6 +87,23 @@ Namen und Notizen bleiben in deinem Browser.
 
 Das Verkaufsbuch kennt nur, was du einträgst. Es liegt nur in deinem Browser, darum ab und zu sichern (siehe unten).
 
+## 🔎 Selbstprüfung
+
+Der PowerSeller liest die Seiten von Kleinanzeigen. Ändert Kleinanzeigen deren Aufbau, kann eine Funktion ausfallen, ohne dass man es merkt. Darum:
+
+* 🔔 **Hinweis unten links** auf „Nachrichten“, „Meine Anzeigen“ und beim Aufgeben und Bearbeiten einer Anzeige, mit den betroffenen Funktionen, z. B. „Verkaufsbuch: Button ‚Verkaufsbuch‘ über der Liste“. Genannt werden nur Module, die du eingeschaltet hast.
+* 🤫 **Lieber still als falsch:** Gemeldet wird nur, wenn etwas auf der Seite zu sehen ist, das Script es aber nicht mehr lesen kann, und das mehrere Sekunden lang. Leere Listen, langsam ladende Seiten und die Anmeldung lösen keinen Hinweis aus.
+* 🙈 **Ausblenden** gilt 30 Tage oder bis zum nächsten Update des PowerSellers. Ganz abschalten: in den Einstellungen unter **Module**.
+* 🔒 Die Prüfung läuft nur in deinem Browser. Es wird nichts verschickt.
+
+**Was noch nicht geprüft ist:** Getestet ist die Selbstprüfung nur an den nachgebauten Seiten in `test/fixtures/` und mit ausgedachten Änderungen, nicht an der echten Seite. Offen ist vor allem:
+
+* ob an den echten Seiten Fehlalarme auftreten, besonders mit PRO-Konto, in der mobilen Ansicht und bei pausierten oder gelöschten Anzeigen
+* „Anzeige bearbeiten“: Dafür gibt es keinen eigenen Nachbau, getestet ist mit dem Formular von „Anzeige aufgeben“
+* wie ein leeres Postfach, eine leere Anzeigenliste und die Anmeldung wirklich aussehen (im Test nachgestellt)
+
+Nicht jede Änderung fällt auf. Verschwindet z. B. die Besucherzahl ganz oder bekommt sie einen unbekannten Namen, bleibt der Hinweis aus.
+
 ## 💾 Datensicherung
 
 Alle Daten des PowerSellers liegen nur in deinem Browser. Ein neuer Rechner oder geleerte Browserdaten, und sie wären weg. Darum:
@@ -125,7 +143,7 @@ Das Script läuft auf den Seiten unter `kleinanzeigen.de/m-…` (Nachrichten, Me
 
 | Version | Inhalt |
 |---|---|
-| 1.0 | **Verlässlich:** Selbstprüfung mit Hinweis, wenn Kleinanzeigen den Aufbau einer Seite ändert; PRO-Konten prüfen; echte Screenshots; Veröffentlichung (z. B. Greasy Fork) |
+| 1.0 | **Verlässlich:** Selbstprüfung an den echten Seiten bestätigen; PRO-Konten prüfen; echte Screenshots; Veröffentlichung (z. B. Greasy Fork) |
 | später | Preis-Check gegen ähnliche Anzeigen, Erinnerung an Abholtermine, Hinweis auf ablaufende Anzeigen (sobald klar ist, wo Kleinanzeigen das Datum zeigt) |
 
 ---
@@ -139,6 +157,7 @@ node build.js            # bauen
 node build.js --check    # prüfen, ob powerseller.user.js zum Quellstand passt
 node test/regeln.test.js # Regeln der Betrugswarnung testen
 node test/browser.test.js  # alle Module an nachgebauten Seiten (test/fixtures/), braucht Playwright
+node test/selbstpruefung.test.js  # Selbstprüfung mit intaktem und verändertem Aufbau, braucht Playwright
 ```
 
 | Datei | Inhalt |
@@ -150,9 +169,10 @@ node test/browser.test.js  # alle Module an nachgebauten Seiten (test/fixtures/)
 | `src/anzeigen.js` | Meine Anzeigen: liest die Karten (`li[data-testid="ad-card"][data-adid]`), Selektoren im `CONFIG`-Block |
 | `src/verkaufsbuch.js` | Verkaufsbuch: Formular an den Karten, Übersicht als eigener Dialog |
 | `src/interessenten.js` | Interessenten: Warteliste an den Karten, Leiste in der Unterhaltung (`[data-testid="conversation-wrapper"]`) |
+| `src/selbstpruefung.js` | Selbstprüfung: vergleicht, was zu sehen ist, mit dem, was die Module erwarten. Ändert sich ein Selektor in einem Modul, muss er auch hier geändert werden (`test/selbstpruefung.test.js` prüft das) |
 | `test/fixtures/` | Nachbauten echter Seiten mit Beispieldaten, ohne persönliche Daten |
 
-Gespeichert wird im Speicher des Userscript-Managers (`GM_setValue`): `kpw-bausteine`, `kpw-felder`, `kpw-warnung`, `kpw-anzeigen`, `kpw-anzeigen-settings`, `kpw-verkaeufe`, `kpw-verkaufsbuch`, `kpw-interessenten`, `kpw-interessenten-titel`, `kpw-theme`, `kpw-backup`, `kpw-modules`. Alle außer `kpw-backup` stecken in der Datensicherung (Liste in `src/core.js`, `BACKUP.keys`). Höchstens 3.000 Anzeigen mit je 120 Tagesständen; die am längsten nicht mehr gesehenen ohne Notiz fallen zuerst heraus.
+Gespeichert wird im Speicher des Userscript-Managers (`GM_setValue`): `kpw-bausteine`, `kpw-felder`, `kpw-warnung`, `kpw-anzeigen`, `kpw-anzeigen-settings`, `kpw-verkaeufe`, `kpw-verkaufsbuch`, `kpw-interessenten`, `kpw-interessenten-titel`, `kpw-selbstpruefung`, `kpw-theme`, `kpw-backup`, `kpw-modules`. Alle außer `kpw-backup` stecken in der Datensicherung (Liste in `src/core.js`, `BACKUP.keys`). Höchstens 3.000 Anzeigen mit je 120 Tagesständen; die am längsten nicht mehr gesehenen ohne Notiz fallen zuerst heraus.
 
 ## Lizenz
 

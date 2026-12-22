@@ -10,6 +10,7 @@
  *   - Meine Anzeigen ...... src/anzeigen.js
  *   - Verkaufsbuch ........ src/verkaufsbuch.js
  *   - Interessenten ....... src/interessenten.js
+ *   - Selbstprüfung ....... src/selbstpruefung.js
  *
  * Kern und Module sind wie beim Superscript aufgebaut (gleiche KS-Schnittstelle), damit die
  * Module später auch dort laufen können. Gespeichert wird unter eigenen Schlüsseln (kpw-…).
@@ -22,6 +23,7 @@
     'use strict';
 
     const VERSION = '@@VERSION@@';
+    const REPO = '@@REPO@@';
 
     // Läuft auf den Seiten unter /m-… (Nachrichten, Meine Anzeigen) und beim Einstellen und
     // Bearbeiten von Anzeigen (siehe @match).
@@ -156,6 +158,9 @@
             save(MODULES_KEY, map);
         }
 
+        // Module, die auf dieser Seite laufen (oder für diese Seite nichts zu tun haben)
+        const activeModules = () => modules.filter(m => m.status === 'on').map(({ id, label }) => ({ id, label }));
+
         const addSettings = (id, render) => { sections[id] = render; };
 
         // --- Styles
@@ -229,9 +234,12 @@
         const themeStyle = el('style', { 'data-kpw-ui': '' }, `
             :root { --kpw-rainbow: linear-gradient(90deg, ${colors}); --kpw-rainbow-v: linear-gradient(180deg, ${colors}); }
             :root[data-kpw-theme="rainbow"] .ks-panel .ks-head { background: var(--kpw-rainbow) bottom / 100% 3px no-repeat, #fff; }
-            .kpw-remind {
+            .kpw-corner {
                 position: fixed; left: 16px; bottom: 16px; z-index: 2147483100; max-width: min(460px, calc(100vw - 32px));
-                display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px;
+                display: grid; gap: 8px; pointer-events: none;
+            }
+            .kpw-remind {
+                pointer-events: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px;
                 background: #fff; color: #1e1e1e; border: 1px solid #d0d0cc; box-shadow: 0 8px 24px rgba(0,0,0,.18);
                 font: 13px/1.4 system-ui, sans-serif;
             }
@@ -260,7 +268,7 @@
             format: 'kleinanzeigen-powerseller-backup',
             // Alle Speicherschlüssel der Module. Neue Schlüssel hier ergänzen.
             keys: ['kpw-bausteine', 'kpw-bausteine-v', 'kpw-felder', 'kpw-warnung', 'kpw-anzeigen', 'kpw-anzeigen-settings',
-                'kpw-verkaeufe', 'kpw-verkaufsbuch', 'kpw-interessenten', 'kpw-interessenten-titel', 'kpw-theme', MODULES_KEY],
+                'kpw-verkaeufe', 'kpw-verkaufsbuch', 'kpw-interessenten', 'kpw-interessenten-titel', 'kpw-selbstpruefung', 'kpw-theme', MODULES_KEY],
             remindDays: 30,
             snoozeDays: 7,
         };
@@ -329,6 +337,13 @@
             for (const [key, value] of Object.entries(data)) save(key, value);
         }
 
+        // Ecke unten links für Hinweise; mehrere stehen übereinander
+        const cornerEl = el('div', { className: 'kpw-corner', 'data-kpw-ui': '' });
+        function corner() {
+            if (!cornerEl.isConnected) document.body.appendChild(cornerEl);
+            return cornerEl;
+        }
+
         // Erinnerung unten links
         let reminder = null;
         function hideReminder() { if (reminder) { reminder.remove(); reminder = null; } }
@@ -348,7 +363,7 @@
                     type: 'button',
                     onclick: () => { setBackupState({ snooze: Date.now() + BACKUP.snoozeDays * DAY }); hideReminder(); },
                 }, 'Später'));
-            document.body.appendChild(reminder);
+            corner().append(reminder);
         }
 
         let panel = null; // { overlay, box, changed, cleanup, restore }
@@ -424,7 +439,7 @@
                     backupSection(),
                     moduleSections,
                     el('p', { className: 'ks-hint' }, `PowerSeller ${VERSION} · Alles wird nur lokal in deinem Browser gespeichert · `,
-                        el('a', { href: '@@REPO@@', target: '_blank', rel: 'noopener' }, 'Projektseite'))));
+                        el('a', { href: REPO, target: '_blank', rel: 'noopener' }, 'Projektseite'))));
             box.scrollTop = scrollTop;
         }
 
@@ -486,7 +501,7 @@
         // Erinnerung erst, wenn die Module ihre Daten hatten (die Seite ist dann fertig)
         setTimeout(maybeRemind, 3000);
 
-        return { VERSION, isObj, load, save, onRemoteChange, el, setChildren, checkbox, radio, searchKey, module, addSettings, openSettings, closeSettings, ensureStyles, download };
+        return { VERSION, REPO, isObj, load, save, onRemoteChange, el, setChildren, checkbox, radio, searchKey, module, activeModules, addSettings, corner, openSettings, closeSettings, ensureStyles, download };
     })();
 
     // ------------------------------------------------------------------
